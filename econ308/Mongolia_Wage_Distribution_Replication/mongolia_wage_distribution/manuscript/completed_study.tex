@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=20mm,bottom=21mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,tabularx,array}
+\definecolor{ink}{HTML}{203247}
+\definecolor{teal}{HTML}{00776C}
+\definecolor{muted}{HTML}{526473}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research manuscript},pdftitle={On-the-job search and the Mongolian wage distribution}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{muted}Mongolian labour markets}
+\rhead{\sffamily\small\color{muted}Search, mobility and wages}
+\lfoot{\sffamily\footnotesize\color{muted}Research manuscript \enspace / \enspace December 2026}
+\rfoot{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.16}
+\newcommand{\sect}[1]{\vspace*{1mm}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}\vspace{1mm}}
+\newcommand{\subh}[1]{\vspace{1mm}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{-1mm}}
+\newcommand{\capn}[1]{{\small\color{muted}#1\par}}
+\newcommand{\tabstart}{\begin{center}\small}
+\newcommand{\tabend}{\end{center}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\Wone}{W_1}
+\begin{document}
+\thispagestyle{fancy}
+{\sffamily\bfseries\color{teal} LABOUR ECONOMICS \hfill 5 DECEMBER 2026\par}
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{30}{34}\selectfont\color{ink}On-the-job search and the\\Mongolian wage distribution\par}
+\vspace{2mm}
+{\large\color{muted}Completed study and mathematical guide. A wage-posting equilibrium tested against the 2025 Labour Force Survey and 2024 social-insurance payroll records\par}
+\vspace{3mm}
+Can a model in which employers post wages and workers move for better offers reproduce the pay distribution in Mongolia? A restriction of the homogeneous Burdett--Mortensen model gives a first answer. Its employed-worker wage quantile is concave, so mean pay cannot exceed median pay. Mongolia's reported payroll mean exceeded the median in every quarter of 2024. I introduce continuous employer productivity differences and estimate separate wage schedules for mining and other activities. Workers' reported time with their employer supplies independent information on search frictions.
+
+Appendices C--F supply the completed derivations, observed--model distribution and score table. An accompanying figure book contains eight exhibits. The main survey test fits 5,937 interviews from 2025 Q1--Q3 and predicts 2,066 Q4 interviews. Both samples cover monthly cash-paid employees aged 25--54 whose employer pays social insurance. The extension lowers the average absolute gap across wage percentiles from 271,000 to 180,000 MNT. The earlier survey distribution carried forward scores 103,000 MNT. At the 90th percentile the model predicts 3.03 million MNT against 3.00 million observed. At the 99th it predicts 3.93 million against 5.00 million.
+
+\begin{center}\includegraphics[width=.98\linewidth]{../output/survey_distribution.pdf}\end{center}
+\capn{Figure 1. Weighted Q4 survey earnings and predictions fixed using Q1--Q3. The left panel displays the cumulative distribution. The right places selected percentiles evenly along the axis to show the upper tail. Money throughout is nominal monthly MNT unless specified.}
+
+The evidence supports a role for heterogeneity in fitting wages. It also shows where the interpretation breaks down. Pay changes among apparent employer stayers, and an independent entry-flow check strains the closed two-state model. A heavier productivity tail improves wage fit, but its implied upper endpoint is exceptionally sensitive to the tail assumption.
+\newpage
+\sect{1 \quad What the data measure}
+The lecture by Erdenebulgan Damdinsuren (2021) presents two models. Pages 7--13 use matching and Nash bargaining. Pages 14--24 use posted wages and on-the-job search. A mass of workers and firms is present in each. The earlier vacancy-visibility project solves a different question. With \(n\) workers independently applying to one of \(K\) vacancies, expected hires are \(\sum_j[1-(1-p_j)^n]\). Its common wage is set in advance. Payroll and survey earnings alone contain no observations on ad exposure or applications. I retain the wage-posting model and target the distribution it actually predicts.
+\subh{The survey sample}
+The supplied Mongolian-language Stata file has 50,811 person-interviews and 203 columns. The official 2025 catalogue has the same row count and lists 244 variables. I use fields present in the supplied version. The catalogue independently reproduces its 10,703 observed raw F02 entries, unweighted mean 1,832.7065 and range 0--12,500. The linked NSO questionnaire specifies thousands of MNT for F02. I divide by 1,000 for millions. The monetary payment code includes payment by transfer. It does not distinguish bank transfer from physical cash. The last monetary payment may include bonuses. The 2025 wording does not establish a uniform pre-tax or take-home concept.
+\tabstart
+\begin{tabular}{lrrr}\toprule
+Successive restrictions & All & Q1--Q3 & Q4\\\midrule
+All person-interviews & 50,811 & 38,087 & 12,724\\
+Age 25--54 & 19,290 & 14,475 & 4,815\\
+Ordinary paid employee (E04=3) & 8,796 & 6,549 & 2,247\\
+Employer pays social insurance (E19=1) & 8,033 & 5,962 & 2,071\\
+Monetary last payment (F01=1) & 8,028 & 5,960 & 2,068\\
+Payment covers one month (F03=5) & 8,005 & 5,939 & 2,066\\
+Positive pay and annual survey weight & 8,003 & 5,937 & 2,066\\\bottomrule
+\end{tabular}\tabend
+I keep valid low and high wages. The wage fits include four training interviews whose employer start falls after the interview month. The tenure fit drops those four. Mine and quarry employment uses divisions 05--09 of ISIC Rev.~4 from E03c, including mining support. Other activities form a residual market. In training, 839 mining interviews represent 12.43\% of the weighted target group. Q4 has 309 mining interviews and a 12.69\% share. The prediction uses the training share.
+
+Within each analysis sample I normalize the provided \texttt{weight\_cal\_y} to sum to one. Repeated interviews represent different survey dates. I treat them together when estimating uncertainty. A separate Q4 check uses sampling units absent from all earlier waves.
+\subh{Administrative coverage}
+The four 2024 NSO releases give counts for eight gross monthly wage brackets among social-insurance contributors, plus the national mean and median. They include ages, pay schedules and employers outside the survey subsample. They also include base pay, bonuses and other payments. NSO flags a payroll methodology change in 2025. I fit the 2024 tables separately, without splicing either the pay concepts or the years.
+\newpage
+\sect{2 \quad Workers, firms and wage ranks}
+Consider stationary markets indexed by \(j\), mining and other activities. Workers remain in their market in the model. Risk-neutral workers receive flow \(z_j\) while unemployed and \(w\) when employed. Employers commit to a fixed wage. Workers sample firms uniformly at Poisson rates \(\lambda_0\) while unemployed and \(\lambda_1\) while employed. Each job is destroyed at rate \(\delta>0\). All rates use months. Employed workers can reject offers costlessly. Each sector has an exogenous firm mass, a worker mass and a distribution of output per worker. There is no free-entry vacancy or Nash bargaining equation in this posting game. Suppress \(j\) until aggregation.
+\subh{Acceptance and employment flows}
+For discount rate \(r>0\), offer CDF \(F\), and values \(U,W\), the worker's equations are
+\begin{align*}
+rU &= z+\lambda_0\int [W(x)-U]_+\dd F(x),\\
+rW(w)&=w+\delta[U-W(w)]+\lambda_1\int[W(x)-W(w)]_+\dd F(x).
+\end{align*}
+Under atomless posting, \(W'(w)=[r+\delta+\lambda_1(1-F(w))]^{-1}>0\). A worker moves for a higher wage. The reservation wage satisfies \(W(R)=U\). Assume the least productive active firm can profitably pay \(R\) and all equilibrium offers are acceptable. Flow balance yields \(u=\delta/(\delta+\lambda_0)\). Write \(G\) for wages among currently employed workers. Outflow from jobs at or below \(w\) must equal inflow from unemployment:
+\[
+(1-u)G(w)[\delta+\lambda_1(1-F(w))]=u\lambda_0 F(w).
+\]
+Put \(k=\lambda_1/\delta\), \(t=F(w)\), \(s=G(w)\), \(A(t)=1+k(1-t)\), \(a=1+k\). Then
+\[
+s=\frac{t}{A(t)},\qquad t=\frac{(1+k)s}{1+ks},\qquad
+\frac{\dd s}{\dd t}=\frac{1+k}{A(t)^2}. \tag{1}
+\]
+High-paying employers retain workers longer. Sampling employed workers gives them more weight than sampling offers does. If worker and firm masses are \(L,M\), employment at a firm of offer rank \(t\) is
+\[
+\ell(t)=\frac{(1-u)L}{M}\frac{1+k}{A(t)^2}.
+\]
+\subh{What the homogeneous benchmark predicts}
+A firm with constant productivity \(p\) maximizes \((p-w)\ell(t)\). Equal profit over its wage support gives \(w(t)=p-(p-R)[A(t)/a]^2\). Changing to worker ranks yields
+\[
+Q_0(s)=p-\frac{p-R}{(1+ks)^2}.
+\]
+For \(p>R\) and \(k>0\), \(Q_0''(s)=-6k^2(p-R)/(1+ks)^4<0\). Jensen's inequality yields \(\E W=\int_0^1Q_0(s)\dd s<Q_0(1/2)\). This restriction involves neither a parameter estimate nor an arbitrary distributional test. Its empirical scope is a single homogeneous market. Aggregation across sectors can reverse it.
+\newpage
+\sect{3 \quad An equilibrium with heterogeneous firms}
+Firms in a sector have increasing productivity quantile
+\[
+p(t)=p_0-d\log(1-t),\quad 0\leq t<1,\qquad p_0\ge R,\quad d\ge0 .
+\]
+Here \(p_0\) and \(d\) are in monthly wage units per worker. \(d\) is the exponential scale. The distribution has finite mean \(p_0+d\). More productive firms gain more from expanding employment. If a type with productivity \(p\) chooses the wage associated with rank \(v\), it earns \([p-w(v)]\ell(v)\). Optimal sorting requires
+\[
+w'(t)=\frac{2k}{A(t)}[p(t)-w(t)],\qquad w(0)=R. \tag{2}
+\]
+The bottom firm pays the least acceptable wage. Under (2) the derivative of the profit of type \(p(t)\) with respect to a deviating rank \(v\) equals \(\ell'(v)[p(t)-p(v)]\). For strictly increasing productivity this is positive below \(t\) and negative above it. Below \(R\) the firm recruits no one. Above the upper support it can reduce the wage without losing workers. These arguments verify global optimality. At \(d=0\), every support rank gives the common profit.
+
+Multiplying (2) by \(A(t)^{-2}\) and integrating gives the unique schedule conditional on \(R\):
+\[
+w(t)=A(t)^2\left[\frac{R}{a^2}+\int_0^t\frac{2k\,p(v)}{A(v)^3}\dd v\right]. \tag{3}
+\]
+The increasing nature of \(p\), \(p_0\ge R\) and (3) give \(p(t)\ge w(t)\). Wages are strictly increasing away from a possible bottom tangency whenever dispersion is nondegenerate. This constructs an atomless equilibrium conditional on compatible worker primitives. Burdett--Mortensen (1998) and Bontemps, Robin and van den Berg (2000) developed the general heterogeneous-productivity framework. The application here specializes its distribution and uses Mongolian tenure and earnings to test it.
+
+\subh{A closed form for computation}
+Set \(b=A(t)\) and \(v=1-t\). With \(v\log v=0\) at zero, define
+\[
+K_k(v)=(b^2-1)\log v+b^2\log(a/b)+b-b^2/a .
+\]
+Then \(w(t)=R+(p_0-R)[1-(b/a)^2]+dK_k(v)\).
+In particular \(K_k(1)=0\), \(K_k(0)=\log a+k/a\), and the maximum wage is finite even though exponential productivity has unbounded support. Competing employers scarcely improve a top firm's employment when it raises its already-high wage.
+\[
+Q_j(s)=w_j\!\left(\frac{(1+k)s}{1+ks}\right),\qquad
+G_{\rm total}(w)=\sum_{j}\alpha_j\,Q_j^{-1}(w). \tag{4}
+\]
+Outside a component's support its CDF is zero or one. \(\alpha_j\) is its share of employed workers. Drawing a sector with probability \(\alpha_j\) and a uniform worker rank gives stationary paid wages. Drawing an offer rank uniformly instead gives a different distribution.
+\newpage
+\sect{4 \quad What identifies the parameters?}
+\subh{Use time at the employer to identify search frictions}
+The rate of leaving the current job at worker rank \(s\) is the sum of destruction and offers from better firms:
+\[
+h(s)=\delta+\lambda_1(1-t)=\frac{\delta(1+k)}{1+ks},\qquad
+\frac{1}{h(s)}=\frac{1+ks}{\delta(1+k)}. \tag{5}
+\]
+At a given wage, let there be a constant entry flow \(B(w)\). The stock with elapsed employer tenure in \([a,a+\dd a]\) has mass \(B(w)e^{-h(w)a}\dd a\). Dividing by \(B(w)/h(w)\) gives an exponential density \(h(w)e^{-h(w)a}\). Consequently the intercept \(b_0\) and slope \(b_1\) of conditional mean elapsed tenure against rank identify \(k=b_1/b_0\) and \(\delta=1/(b_0+b_1)\). This is identification in a stationary, wage-constant, homogeneous-hazard market. Worker age, career wage growth and unobserved persistent types can also generate a tenure gradient.
+
+Let \(D\) be the calendar month of the interview minus the month the current employer spell began. Only months are used. Let the fractional interview date \(V\) be uniform on \([0,1)\), independent of continuous spell age \(A\) conditional on rank. Then \(D=\lceil A-V\rceil\). Integrating over the interview day gives
+\[
+\Prb(D=m\mid h)=
+\begin{cases}
+1-(1-e^{-h})/h,&m=0,\\[2pt]
+(1-e^{-h})^2e^{-h(m-1)}/h,&m=1,2,\ldots
+\end{cases} \tag{6}
+\]
+I maximize the survey-weighted log of (6) using the empirical within-sector wage midrank, \(s_i=\Prb_n(w<w_i)+\tfrac12\Prb_n(w=w_i)\). Midranks approximate unobserved ordering inside rounded wage ties. I re-estimate ranks in each resample. A censored sensitivity uses \(\Prb(D\ge m)=e^{-h(m-1)}(1-e^{-h})/h\).
+
+\subh{Fit wage schedules after estimating the rates}
+For each sector and \(v\in\{0.1,0.2,\ldots,0.9\}\), let \(\widehat Q_j(v)\) be the inverse weighted empirical CDF. I minimize \(\sum_v[\widehat Q_j(v)-Q_j(v)]^2\) subject to \(R_j\ge0,\ p_{0j}\ge R_j,\ d_j\ge0\). At fixed \(k\), (3) is linear in \(R_j,p_{0j}-R_j,d_j\). The implementation normalizes the two nonconstant basis functions to one at the upper rank and uses nonnegative least squares. Distinct basis columns over these deciles give full column rank in this application. Floors and productivity remain functional-form extrapolations. A descriptive lognormal is fitted to the same nine pooled deciles.
+
+\subh{What wages alone leave open}
+For a smooth worker quantile \(Q\), firm optimality implies
+\[
+p_k(t(s))=Q(s)+\frac{1+ks}{2k}Q'(s).
+\]
+Different positive \(k\)'s and productivity schedules can thus rationalize the same \(Q\) whenever the implied schedules are admissible. Calendar rates also drop out under common rescaling. Identification from a restricted wage shape alone can be weak. Worker records have no employer output, offered wages, or rejected offers. The stock of selected wage employees supplies no matching pool for \(\lambda_0\). Section 9 quantifies that remaining ambiguity.
+\newpage
+\sect{5 \quad Estimates from the 2025 survey}
+For a typical month in the fitted model, the destruction intensity is \(0.00965\), and employed workers receive offers at intensity \(0.00523\). Their ratio is \(0.542\). The total job-exit intensity declines from \(0.01488\) at the bottom to \(0.00965\) at the top. These are continuous-time intensities. A constant monthly intensity \(h\) corresponds to an event probability \(1-e^{-h}\). The training data identify them through tenure under (5)--(6). No survey question directly counts offers.
+
+\tabstart
+\begin{tabular}{lrr}\toprule
+Common parameter & Estimate & 95\% cluster interval\\\midrule
+Job destruction, \(\delta\), per month & 0.00965 & [0.00892, 0.01051]\\
+Employed offer arrival, \(\lambda_1\), per month & 0.00523 & [0.00329, 0.00748]\\
+Offers relative to destruction, \(k\) & 0.542 & [0.321, 0.825]\\\bottomrule
+\end{tabular}\tabend
+
+\tabstart
+\begin{tabular}{lrr}\toprule
+Monthly units in million MNT & Other activities & Mining and quarrying\\\midrule
+Reservation wage, \(R\) & 0.929 \ [0.906, 1.005] & 1.359 \ [1.279, 1.709]\\
+Lowest active productivity, \(p_0\) & 2.073 \ [1.475, 2.808] & 3.128 \ [1.507, 4.272]\\
+Productivity dispersion, \(d\) & 2.378 \ [1.945, 3.475] & 2.665 \ [1.780, 6.809]\\
+Upper wage, \(w(1)\) & 3.458 \ [3.417, 3.512] & 4.476 \ [4.231, 5.841]\\
+Fitted mean wage & 1.883 & 2.600\\\bottomrule
+\end{tabular}\tabend
+
+The higher fitted floor and upper wage in mining allow sector composition to matter even with common search rates. \(p_0\) and \(d\) are output-equivalent amounts needed to sustain the wage schedule. Employee pay alone cannot separate productivity, prices, hours, amenities or bargaining institutions. As a direct check on extrapolation, the main model puts zero probability below 0.929 million or above 4.476 million. In Q4, 3.06\% of weighted interviews fall below the lower endpoint and 3.37\% above the upper one.
+
+\subh{Sampling uncertainty and alternative specifications}
+The intervals use 399 percentile bootstrap replicates. Each draws primary sampling units (PSUs) with replacement within the 22 aimag/capital codes, carries all their survey waves together, retains the original person weights, and refits both estimation stages. These are approximations to design uncertainty. Official replicate weights, full sampling strata, finite-population corrections and calibration-weight re-estimation are unavailable here. The intervals condition on the model, sector definition and wage measure.
+
+Using ages 35--54 yields \((\delta,k)=(0.00742,0.679)\) to rounding. Restricting to usual weekly hours 35--60 yields \((0.00951,0.543)\). Censoring elapsed tenure at ten years yields \((0.00904,0.722)\). Estimating sectors separately gives \(k=0.591\) outside mining and \(0.205\) in mining. Age-band destruction rates and within-sector, age and education wage ranks give \(k=0.511\). The appendix code also reports the specification using sector ranks and age-band hazards. A common rate is a parsimonious restriction with visible sensitivity.
+\newpage
+\sect{6 \quad Out-of-period wage predictions}
+Everything in this comparison, including mining's mixture weight, is fixed using Q1--Q3. The Q4 survey distribution uses its own weights. I also compare against the empirical Q1--Q3 wage distribution carried forward. The Wasserstein distance \(\Wone=\int_0^1|Q_{\rm model}(v)-Q_{\rm data}(v)|\dd v\) has an immediate interpretation as the average absolute wage gap across percentiles. The KS distance is the largest absolute discrepancy in cumulative share. I approximate the quantile integral at 8,192 midpoint ranks and evaluate both sides of each observed wage jump.
+
+\tabstart
+\begin{tabular}{lrrrrrr}\toprule
+2025 Q4 & \(\Wone\), 000 MNT & KS & Mean & Median & P90 & P99\\\midrule
+Survey observations & -- & -- & 2.132 & 2.000 & 3.000 & 5.000\\
+One market, homogeneous firms & 271 & .199 & 1.903 & 1.998 & 2.724 & 2.853\\
+One market, dispersed productivity & 207 & .112 & 1.942 & 1.866 & 2.948 & 3.360\\
+Two sectors, homogeneous within & 259 & .165 & 1.920 & 2.012 & 2.676 & 3.535\\
+Two sectors, dispersed productivity & 180 & .112 & 1.972 & 1.854 & 3.033 & 3.934\\
+Lognormal, two parameters & 149 & .114 & 1.987 & 1.836 & 3.059 & 4.639\\
+Empirical Q1--Q3 carried forward & 103 & .049 & 2.067 & 1.900 & 3.000 & 5.800\\\bottomrule
+\end{tabular}\tabend
+\capn{Pay levels are million MNT. KS ranges from zero to one. The choice of score matters. The lognormal performs better on absolute wage distance than the main search model, with a slightly larger KS discrepancy.}
+
+Productivity dispersion within markets accounts for more of the improvement over the homogeneous model than splitting mining from other industries alone. The main extension improves \(\Wone\) by 91,000 MNT against the pooled homogeneous case. The approximate 95\% paired PSU interval for this improvement is [49,000, 139,000]. Its excess loss against persistence is 77,000 MNT [26,000, 110,000]. The baseline median happens to be close while its support excludes much of the upper tail.
+
+\subh{Can repeated interviews or rounding explain the result?}
+Among 459 Q4 interviews in 92 PSUs entirely absent from Q1--Q3, distances are 270,000 for the homogeneous benchmark, 179,000 for the extension, 147,000 for the lognormal, and 124,000 for persistence. This comparison removes training/validation overlap at the PSU level. Q4 nominal earnings can still shift for seasonal, price and composition reasons.
+
+In Q4, 93.68\% of the weighted pay reports are multiples of 100,000 MNT. Fully 14.38\% report exactly 2 million MNT. Any continuous model must have KS distance at least half the largest observed jump, or 0.0719, against these exact reports. Rounding every model draw to the nearest 100,000 gives \(\Wone=178,000\) and KS \(=0.098\). Rounding explains part of the vertical discrepancy. It does little to repair the money gap at the top.
+
+\subh{The simulation reproduces the analytical distribution}
+From 200,000 stationary employed-worker draws, the simulated P10, P50, P90 and P99 are 1.082, 1.853, 3.035 and 3.933 million MNT. The analytical values are 1.083, 1.854, 3.033 and 3.934. The largest simulation discrepancy on a 0.05-million CDF grid is 0.00142. The much larger survey discrepancies remain after removing simulation noise.
+\newpage
+\sect{7 \quad Tenure and employer changes}
+The pre-Q4 estimates predict mean elapsed tenure of 86.6 months in Q4 conditional on the observed within-sector wage ranks. The weighted mean is 90.0 months. The model predicts 50.0\% have at least five years with the employer, close to the observed 50.9\%. The prediction at ten years is 25.0\% against 29.0\%. Conditional validation uses the Q4 wages to assign ranks in the training distributions. It tests the tenure relationship separately from forecasting the wages themselves.
+
+\begin{center}\includegraphics[width=.96\linewidth]{../output/tenure_distribution.pdf}\end{center}
+\capn{Figure 2. Q4 elapsed tenure by rank in the training wage distribution of the same sector. Ties stay together, so groups have unequal counts. A constant-hazard spell model misses some of the long-tenure mass.}
+
+\subh{A second check using repeat interviews}
+I form candidate links with aimag, PSU, household serial and person number. These keys are unique within quarter. The file's \texttt{axc\_id} includes the interview wave and gives no cross-quarter person matches on its own. The candidate keys provide 26,789 adjacent, three-month pairs across the year. For the endpoint check I require a returning member (A01b=1), stable sex, an age change of zero or one, and an observed endpoint labour-module response. These safeguards and baseline weights leave 1,413 links from 2,077 eligible Q3 interviews. There is no verified longitudinal weight or permanent employer identifier.
+
+At Q4, 2.85\% of those linked baseline employees have no reported employment; another 1.51\% report a current employer or business beginning strictly after the baseline interview month. The resulting three-month exit proxy is 4.36\% (approximate 95\% cluster interval 2.89--5.65\%). The model evaluated at these workers' baseline ranks predicts \(1-e^{-3h(s)}\), averaging 3.46\%. Between-interview separations, returns, recall error and ambiguity in the start month can all affect this comparison. An endpoint employment change cannot establish a direct job-to-job move.
+
+Among 1,046 linked people meeting the wage criteria at both interviews and reporting the same employer start month and year, 18.78\% report different monthly pay. Among linked employed endpoints without a newly dated spell and with valid dates, 16.0\% revise an earlier employer start date. There are also 13 links that switch the mining classification while meeting the wage criteria at both dates. These observations expose the limits of fixed wages, perfectly observed spells and impermeable sectors. Bonuses, hours, promotions and reporting errors can produce such patterns. An actual firm identifier with monthly payroll would distinguish them.
+\newpage
+\sect{8 \quad How much does the top tail depend on the model?}
+An exponential productivity distribution is tractable and has one dispersion parameter per sector. Its sharply bounded wage schedule performs poorly for the highest observed wages. I therefore reran the wage estimation with a generalized Pareto productivity quantile,
+\[
+p_\xi(t)=p_0+d\,\frac{(1-t)^{-\xi}-1}{\xi},\qquad 0<\xi<1 .
+\]
+The continuous limit at \(\xi=0\) is the main exponential specification. Firm productivity has finite mean for \(\xi<1\) and finite variance only for \(\xi<1/2\) when \(d>0\). The firm's objective, sorting proof and wage ODE are unchanged. I evaluate (3), hold the tenure-based \(k\) fixed, and re-estimate each sector's three wage coefficients for each tail shape. I also repeat the exercise adding the training 95th percentile as a target. The Q4 99th percentile remains outside all fits. This is an exploratory sensitivity developed after the main tail discrepancy was observed.
+
+\tabstart
+\begin{tabular}{lrrrrr}\toprule
+Training targets & \(\xi\) & Training RMS & Q4 \(\Wone\), 000 & Q4 P99 & Wage ceiling\\\midrule
+Deciles & 0 & .0815 & 180 & 3.934 & 4.476\\
+Deciles & .49 & .0661 & 162 & 4.044 & 5.262\\
+Deciles & .90 & .0543 & 137 & 4.639 & 12.005\\
+Deciles & .99 & .0521 & 129 & 4.843 & 87.903\\\midrule
+Deciles and P95 & 0 & .1258 & 162 & 4.348 & 5.199\\
+Deciles and P95 & .49 & .0910 & 145 & 4.393 & 6.283\\
+Deciles and P95 & .90 & .0634 & 125 & 4.914 & 15.542\\
+Deciles and P95 & .99 & .0585 & 119 & 5.079 & 119.675\\\bottomrule
+\end{tabular}\tabend
+\capn{Training RMS is the root of sector-share-weighted mean squared wage errors in million MNT. The number of targets differs between panels. The ceiling is the larger sector endpoint. Q4 observed P99 is 5.000 and the sample maximum is 9.500 million. A sample maximum supplies a lower bound for a population ceiling.}
+
+A heavier tail can materially improve even the untargeted Q4 distribution. At \(\xi=.90\) with decile targets, the extension scores better than the lognormal on wage distance. At \(\xi=.99\) with P95 added, its P99 error falls to about 79,000 MNT, and its overall distance remains above persistence. The same fit permits a wage near 120 million MNT. The deciles yield a lower training error as the displayed grid approaches the finite-mean boundary. They do not pin down an economically credible upper endpoint. A portable inference is that additional upper-tail flexibility matters. The survey does not establish a tail index near one, or a 120-million maximum.
+
+\subh{What would distinguish the mechanisms?}
+A persistent worker type, a productivity difference across employers and variable pay for one worker can generate similar wage histograms. A matched panel of monthly earnings with stable worker and employer IDs would distinguish changes at the same employer from a wage gain on switching. Employer output, payroll hours, and the employer's vacancy offers would further discipline productivity and offer sampling. Without them, tail counterfactuals extrapolate well beyond what this estimator can recover.
+\newpage
+\sect{9 \quad Closing the model and simulating mobility}
+At the reservation wage subtract the worker Bellman equations and integrate by parts. Let \(I\) be the value of access to the wage ladder per unit difference in contact rates:
+\begin{align*}
+ R-z&=(\lambda_0-\lambda_1)I,\\
+ I&=\int_0^1\frac{(1-t)w'(t)}{r+\delta+\lambda_1(1-t)}\dd t
+ =\int_0^1\frac{(w(t)-R)(r+\delta)}{[r+\delta+\lambda_1(1-t)]^2}\dd t. \tag{7}
+\end{align*}
+The second representation avoids endpoint derivatives. Given \(R\), wages and tenure, (7) identifies a locus of \((z,\lambda_0,r)\), not three separate parameters. If \(r\) is fixed, \(z_j\ge0\), and \(\lambda_0\ge\lambda_1\), the common unemployed offer intensity must satisfy
+\[
+ \lambda_1\le\lambda_0\le\min_j\{\lambda_1+R_j/I_j\}.
+\]
+With an illustrative annual effective discount rate of 4\%, the interval is \([.00523,.02358]\) per month. The implied closed-market unemployment share ranges from about 29.0\% to 64.9\%. These values diagnose how restrictive this closure is. They are not estimates of national unemployment.
+
+\subh{The entry check pulls in the opposite direction}
+There are 144 conservative Q3--Q4 links for baseline nonemployed people aged 25--54 who actively sought paid work (H01a=1) and were available in the last week or following fortnight. With baseline weights, 13.57\% meet the primary wage sample definition next quarter and 8.58\% are employed elsewhere. This is a selected group of matched jobseekers, with competing destinations and cross-sectional weights. It cannot directly identify the model's \(\lambda_0\). If all these people nevertheless belonged to the modeled pool and needed a fresh Poisson offer to enter, \(\Prb(\text{in target job at month 3})\le1-e^{-3\lambda_0}\) would require \(\lambda_0\ge .0486\). Even the upper bound .02358 permits only 6.83\%. The paired 95\% PSU interval for the entry-implied lower bound minus the model upper bound is \([-.00113,.05569]\) per month and includes zero. The small linked sample, pending offers, population alignment and the sign of \(z\) limit this diagnostic.
+
+\subh{A conditional equilibrium experiment}
+For a reproducible counterfactual, choose the midpoint \(\lambda_0=.01441\), keep \(\delta,r\), productivity and the sector masses fixed, and recover \(z_j\) from (7). This gives \(z=0.464\) outside mining and \(0.754\) in mining. Resolve (7) and the posting equation for each new employed offer rate. Holding \(\lambda_0\) fixed keeps steady-state unemployment fixed here because all offers to the unemployed are accepted.
+\tabstart
+\begin{tabular}{lrrrr}\toprule
+Employed offer intensity & Other \(R\) & Mining \(R\) & Mean pay & P90\\\midrule
+Half the fitted rate & .874 & 1.291 & 1.499 & 2.160\\
+Fitted rate & .929 & 1.359 & 1.972 & 3.033\\
+1.5 times the fitted rate & .862 & 1.269 & 2.281 & 3.645\\\bottomrule
+\end{tabular}\tabend
+A second simulation starts 120,000 workers unemployed and simulates Poisson hires, job losses, rejected offers and upward moves over 1,200 model months using exact uniformization. This long horizon removes starting-state effects. It ends with 72,013 employed and a mean wage of 1.977 million, versus 1.972 analytically. The scenario unemployment share is 40.11\% analytically and 39.99\% in simulation. This experiment verifies the transition code. The wage fit conditional on employment requires no choice of \(\lambda_0\).
+\newpage
+\sect{10 \quad A second test using 2024 payroll}
+The following are published counts in thousands of insured employees. Each column is a separate quarter. One person can contribute in several quarters. The releases give rounded counts, so shares use the sum of the displayed cells. Q1 sums to 753.5 thousand against the published 753.4 thousand. The other three columns sum to the published totals.
+\tabstart
+\begin{tabular}{lrrrr}\toprule
+Gross monthly pay, million MNT & Q1 & Q2 (fit) & Q3 & Q4\\\midrule
+Below 0.55 & 19.6 & 19.2 & 20.7 & 18.9\\
+0.55--0.70 & 75.3 & 72.3 & 70.8 & 67.0\\
+0.70--1.10 & 107.2 & 85.1 & 90.2 & 76.6\\
+1.10--1.50 & 102.4 & 90.7 & 93.5 & 79.9\\
+1.50--2.00 & 128.1 & 114.6 & 113.3 & 105.2\\
+2.00--3.00 & 177.4 & 206.7 & 204.3 & 202.9\\
+3.00--3.50 & 41.1 & 56.3 & 55.9 & 70.6\\
+Above 3.50 & 102.4 & 130.8 & 138.9 & 166.3\\\midrule
+Mean, million MNT & 2.284 & 2.465 & 2.480 & 2.672\\
+Median, million MNT & 1.799 & 2.027 & 2.024 & 2.229\\\bottomrule
+\end{tabular}\tabend
+
+For the seven finite cutoffs \(c_b\), compute observed cumulative shares \(s_b\). Fit \(\min\sum_b[Q(s_b)-c_b]^2\) on Q2 only. The top category contributes mass above 3.5. It supplies no individual wage or midpoint. Here \(k\) is profiled because this payroll source has no tenure. I do not use 2025 survey rates or the payroll mean in fitting. Q1 is a retrospective check, and Q3 and Q4 use the Q2 distribution with no rescaling. Total variation is \(\tfrac12\sum_b|\widehat{\pi}_b-\pi_b|\), the share of probability mass that must move between brackets.
+\tabstart
+\begin{tabular}{lrrrr}\toprule
+Total variation, percentage points & Q1 & Q2 & Q3 & Q4\\\midrule
+Homogeneous wage-shape limit & 16.21 & 11.45 & 12.15 & 13.15\\
+One market, exponential productivity & 8.99 & 6.31 & 5.83 & 7.91\\
+Lognormal & 7.77 & 10.62 & 9.69 & 14.39\\
+Empirical Q2 carried forward & 8.18 & 0.00 & 1.59 & 5.97\\\bottomrule
+\end{tabular}\tabend
+The homogeneous fit attains its infimum as \(k\downarrow0\) with an offsetting unbounded \(p-R\). Its limiting worker wage quantile is linear. With finite productivity and exactly zero offers on the job, the true model collapses to one wage. The table gives the homogeneous family the benefit of its best limiting shape. Heterogeneous firms improve both later quarters on this distance; the Q2 histogram remains the stronger overall predictor.
+
+\newpage
+\sect{11 \quad Why fitting payroll brackets is insufficient}
+The exponential fit to Q2 alone gives \(R=0.510,\ p_0=0.682,\ d=2.050\), and \(k=2.435\). Its predicted median is 2.035 million MNT, close to 2.027 observed. Its mean is 2.151 million against 2.465 observed. The fitted upper wage is 4.651 million. The independently reported Q2 mining-sector \emph{average} is 5.0952 million. A common national wage ceiling below the mean of an included sector is impossible. This rejection uses a moment that was excluded from the fit. It explains the empirical motivation for the two-sector survey model.
+\begin{center}\includegraphics[width=.97\linewidth]{../output/payroll_distribution.pdf}\end{center}
+\capn{Figure 3. Q4 payroll shares compared with models fitted to Q2 bracket cutoffs. Bars represent shares per bracket; widths of monetary intervals differ and the last is open. Figures 6 in the first three NSO releases and Figure 3 in the fourth release are the original count sources.}
+\subh{The floor bracket and a second identification warning}
+In 2024 the monthly minimum wage was 0.660 million MNT. Its containing Q2 bracket holds 9.32\% of the records, while some pay lies below 0.55 million. Hours, partial months or other payroll features may matter. The bracket gives only an upper bound on an exact minimum-wage mass. I repeated the grouped fit with an unrestricted share \(\omega\) concentrated in the 0.55--0.70 interval. At the cutoffs the observation equation is \((1-\omega)G(c)+\omega\,\mathbf{1}\{c\ge.660\}\). Any distribution of this added mass wholly inside the bracket produces the same cell probabilities.
+
+Allowing this one reporting component changes the Q2 heterogeneous estimate from \(k=2.435\) to \(0.738\), with \(\omega=4.04\%\). Its Q4 total variation falls from 7.91 to 6.35 percentage points. Even without the added mass, the Q2 root-mean-square cutoff errors at \(k=0.25,1,2,\) and 2.435 are respectively 49.7, 48.4, 46.5 and 46.3 thousand MNT, while implied \(p_0\) ranges from 5.835 to 0.682 million. The payroll fit supplies little independent information on employed contact intensity. I do not attach household-sampling confidence intervals or KS test \(p\)-values to administrative cells.
+
+\subh{Scope of the result}
+The model explains why high posted wages attract larger workforces, produces the right ordering of tenure across much of the wage distribution, and improves over homogeneous firms. The central wage range fits substantially better than either wage tail. Descriptive persistence wins the overall held-out comparison in both data sources. Using this model to infer the national share of inequality caused by search, or to price a policy that changes job-finding, would require stronger information on offer arrivals, pay changes, and employer identity.
+\newpage
+\sect{Appendix A \quad Checks on the lecture mathematics}
+\subh{Nash bargaining and wage posting use different wage equations}
+On slides 8--13, let \(y\) be output and \(\beta\) the worker's Nash exponent. With free entry \(V=0\) and \(R=rU\) in that model, the worker and firm surpluses are \((w-R)/(r+\delta)\) and \((y-w)/(r+\delta)\). The first-order condition is
+\[
+ \frac{\beta}{w-R}=\frac{1-\beta}{y-w},\qquad
+ w=(1-\beta)R+\beta y,\qquad
+ \frac{c}{q(\theta)}=\frac{(1-\beta)(y-R)}{r+\delta}.
+\]
+Slide 10's equation (6) interchanges the two weights relative to its stated objective. Slide 13's corresponding numerator must use the firm's share \(1-\beta\). The reservation expression on slide 11 is consistent with the worker receiving \(\beta\) of the match surplus. The posting model in this paper never uses the bargaining weight.
+
+\subh{An earnings density and a firm's employment have different units}
+Writing \(L(w)=(1-u)G(w)\) as in slides 19--22, differentiation of (1) gives
+\[
+\frac{\dd L}{\dd w}=(1-u)\frac{1+k}{[1+k(1-F(w))]^2} f(w).
+\]
+The factor \(f(w)\) belongs in the worker density per unit of pay. Firm size is proportional to \(\dd G/\dd F\), which divides out that factor. The slide's size expression is useful with this interpretation, and it reproduces the homogeneous posting equilibrium on page 3 of this manuscript.
+
+\subh{The top endpoint cannot determine the reservation wage alone}
+The restriction \(F(\bar w)=1\) gives \(\bar w=p-(p-R)/(1+k)^2\). It relates two unknown endpoints. The second condition comes from workers' indifference, equation (7) of this paper. With homogeneous productivity, taking the patient-worker limit \(r\downarrow0\) simplifies the integral to \(I=(p-R)\lambda_1/(\delta+\lambda_1)^2\), giving
+\[
+R=\frac{z(\delta+\lambda_1)^2+(\lambda_0-\lambda_1)\lambda_1p}
+        {(\delta+\lambda_1)^2+(\lambda_0-\lambda_1)\lambda_1}.
+\]
+This recovers the expression on slide 23 and identifies the limiting assumption under which it holds. At strictly positive \(r\) the discount term remains. No finite undiscounted asset value is required for this limiting calculation.
+
+\subh{Existence of the closure used in the experiment}
+At fixed \(p_0,d,k\) the schedule is affine in \(R\) with coefficient \(A(t)^2/a^2\). Thus \(\partial_R[w(t)-R]=A(t)^2/a^2-1\le0\). In (7), \(I(R)\) is affine and nonincreasing. If \(\lambda_0\ge\lambda_1\), the residual \(R-z-(\lambda_0-\lambda_1)I(R)\) is strictly increasing. A solution in \([0,p_0]\) exists when its endpoint values bracket zero, and is then unique. The computational experiment verifies this bracket for each sector and rate change. Some choices of primitives instead require inactive firms or a different support.
+\newpage
+\sect{Appendix B \quad Reproduction and sources}
+\subh{Computational verification}
+The companion archive contains executable Python, the public payroll transcriptions, the editable manuscript, the figures and aggregate results. Running \texttt{run.py} with the supplied 2025 Stata file recreates both empirical analyses, the grouped and worker-level estimators, the two simulations and the 399 PSU resamples. The archive includes all 200,000 simulated cross-sectional pay draws, separately labeled as synthetic. Running it without the Stata file reproduces the payroll tables. A separate script checks the wage formula against independent integration at multiple rates and tail parameters, tests all rank deviations on a grid of 501 types, normalizes the discrete tenure probabilities, and recovers known parameters from an explicitly synthetic sample. The maximum scaled discrepancy against the independent wage integral was \(7.0\times10^{-11}\). In 100,000 synthetic age spells with \((\delta,k)=(.015,1.1)\), the estimator returned \((.01509,1.108)\). These numbers are software checks.
+
+\subh{Academic sources}
+Damdinsuren, E. (2021). \emph{Introduction to Labour Economics with Search Frictions}. Sixth Economics Summer School and Workshop of Ulaanbaatar, Bielefeld University. Supplied lecture, especially slides 7--13 and 14--25. The prior vacancy-visibility framework and project draft were consulted for the fixed-wage application mechanism.
+
+Burdett, K., and D. T. Mortensen (1998). Wage Differentials, Employer Size, and Unemployment. \emph{International Economic Review} 39(2), 257--273. Wage-posting equilibrium, size and heterogeneous productivity. \source{https://qed.econ.queensu.ca/pub/faculty/head/econ915/papers/burdettmortensen.pdf}{Published article}.
+
+Bontemps, C., J.-M. Robin, and G. J. van den Berg (2000). Equilibrium Search with Continuous Productivity Dispersion: Theory and Nonparametric Estimation. \emph{International Economic Review} 41(2), 305--358. Conditions for equilibrium and structural recovery with heterogeneous firms. \source{https://doi.org/10.1111/1468-2354.00066}{DOI}.
+
+Van den Berg, G. J., and G. Ridder (1998). An Empirical Equilibrium Search Model of the Labor Market. \emph{Econometrica} 66(5). Wage and duration evidence and labour-market segments. \source{https://doi.org/10.2307/2999634}{DOI}.
+
+Postel-Vinay, F., and J.-M. Robin (2002). Equilibrium Wage Dispersion with Worker and Employer Heterogeneity. \emph{Econometrica} 70(6), 2295--2350. Matched employer--employee evidence and competing wage-setting mechanisms. \source{https://doi.org/10.1111/j.1468-0262.2002.00441.x}{DOI}.
+
+Hornstein, A., P. Krusell, and G. L. Violante (2011). Frictional Wage Dispersion in Search Models: A Quantitative Assessment. \emph{American Economic Review} 101(7), 2873--2898. Worker flows restrict quantitative wage dispersion. \source{https://doi.org/10.1257/aer.101.7.2873}{DOI}. Petrongolo, B., and C. A. Pissarides (2001). Looking into the Black Box: A Survey of the Matching Function. \emph{Journal of Economic Literature} 39(2), 390--431. \source{https://doi.org/10.1257/jel.39.2.390}{DOI}.
+\subh{Primary data}
+National Statistics Office of Mongolia. 2025 Labour Force Survey. \source{https://nada.nso.mn/mn/index.php/catalog/126}{Mongolian study}, \source{https://nada.nso.mn/mn/index.php/catalog/126/data-dictionary/F1?file_name=lfs2025_mn}{dictionary}, \source{https://nada.nso.mn/mn/index.php/catalog/126/variable/F1/V135?name=f02}{F02 statistics}, \source{https://www.1212.mn/uploads/1616558673556.pdf}{NSO questionnaire with F02 units}. \source{https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/B}{UN ISIC, Section B}. The 2024 LFS \source{https://nada.nso.mn/en/catalog/35/get-microdata}{data access page} requires a login.
+
+National Statistics Office of Mongolia. \emph{Average Wage}, 2024. \source{https://downloads.1212.mn/N_e_928K7l-_2CH0TPyF6CFvpqMEKP-NjipR_4tw.pdf}{Q1}, \source{https://downloads.1212.mn/deQ5V_3DthgR_pX0DN-r-5JdIWHqoh-ge9SU5l80.pdf}{Q2}, \source{https://downloads.1212.mn/n--I5ERuMiBrbuyLDD-z_Pa3SbMxxx-unWB6VLfU.pdf}{Q3}, \source{https://downloads.1212.mn/qiklc6_BYL_EsS-_NO2rlqTdI8qeOsUqNa0bQ23e.pdf}{Q4}. Counts from social-insurance contribution reports. The archive lists page and figure references and the series-break notice. The survey and official releases were checked on 4--5 December 2026.
+\newpage
+\sect{C \quad Reconstructing the argument}
+\subh{From a lifetime choice to two Bellman equations}
+With stationary posted wages, risk-neutrality, costless acceptance and independent Poisson contacts, a worker maximizes $\sup_\pi E_\pi\int_0^\infty e^{-r t} [z\mathbf1_{U_t}+w_t\mathbf1_{E_t}]\,dt$. The supremum ranges over decisions after each offer. In a short interval $\Delta$, an event with rate $h$ has probability $h\Delta+o(\Delta)$ because $1-e^{-h\Delta}=h\Delta+o(\Delta)$. Two events have probability $o(\Delta)$. An unemployed worker receives $z\Delta$ and retains value $U$ except for the improvement from an accepted offer. Thus
+\[
+ U=z\Delta+(1-r\Delta)\{U+\lambda_0\Delta E[(W(X)-U)_+]\}+o(\Delta).
+\]
+Subtract $U$, divide by $\Delta$ and let $\Delta\downarrow0$. This gives $rU=z+\lambda_0 E[(W(X)-U)_+]$. At an employed job destruction replaces $W(w)$ with $U$, while an offer replaces $W(w)$ only when better. The same subtraction gives $rW(w)=w+\delta(U-W(w))+\lambda_1E[(W(X)-W(w))_+]$. A higher wage weakly improves every strategy by coupling identical contact histories, and strictly improves pay before the next event. Hence $W$ increases. Once wages are ordered, Fubini's theorem (reordering a nonnegative integral) gives
+\[
+ \int_w^{\bar w}[W(x)-W(w)]dF(x)=\int_w^{\bar w}\int_w^xW'(y)\,dy\,dF(x)=\int_w^{\bar w}(1-F(y))W'(y)\,dy.
+\]
+Differentiation yields $(r+\delta+\lambda_1[1-F(w)])W'(w)=1$. The value $W(R)=U$ equates accepting the lowest wage with continuing to search. Substitution into the two Bellman equations gives $U=(z+\lambda_0 I)/r$ and $W(w)=U+\int_R^w[r+\delta+\lambda_1(1-F(x))]^{-1}dx$.
+\subh{Job flows and the wage support}
+Normalize the worker population to one, and write $L(w)=(1-u)G(w)$. External hires add $u\lambda_0F(w)$ below a cutoff. Exogenous losses remove $\delta L(w)$, and poaching above the cutoff removes $\lambda_1(1-F(w))L(w)$. A move between two firms below the cutoff cancels. In the full stock, $\dot u=\delta-(\delta+\lambda_0)u$ and $u(t)=u^*+(u(0)-u^*)e^{-(\delta+\lambda_0)t}$. Substitution into $\dot L(w)=0$ gives $G=F/[1+k(1-F)]$. The instantaneous rate of an actual upward move among employed workers is $\lambda_1\int (1-F(w))dG(w)$, strictly below the offer rate for a nondegenerate continuous market. The rank transformation gives $1-F(w)=(1-s)/(1+ks)$. Employment per firm is proportional to $dG/dF$, since a fraction $dt$ of firms employs a fraction $ds$ of workers. For identical firms, $(p-w)/A^2=(p-R)/a^2$. Inverting first in offer rank and then worker rank gives the two CDFs in appendix A and $Q_0(s)=p-(p-R)/(1+ks)^2$. Below $R$ firms cannot hire. A wage above $\bar w$ sacrifices margin without retaining additional workers. A gap inside the support lets its upper-edge firm lower pay at unchanged rank. An atom with positive margins permits profitable marginal overbidding when $\lambda_1>0$ and an overbid can attract the tied workers. These arguments concern the regular atomless equilibrium with wage-only preferences. For finite $p$ at $k=0$ competition for employed workers disappears, and $R=z$ when all firms pay $R$.
+\newpage
+\sect{D \quad The extension and its identification}
+\subh{Sorting, integration and nesting}
+The derivative of profit after a rank deviation is $-w'(v)\ell(v)+(p(t)-w(v))\ell'(v)$. At the chosen rank this equals zero. Since $\ell'/\ell=2k/A$, $w'=2k(p-w)/A$. Put $m=p-w$. Then $(m/A^2)'=p'/A^2$, so $m(t)=A(t)^2[(p_0-R)/a^2+\int_0^tp'(x)/A(x)^2dx]\ge0$. Together with strict sorting, this establishes a global optimum and the unique wage schedule in the increasing regular class for fixed $R$. To derive the closed form, integration by parts in the linear ODE yields the dispersion term
+\[
+ K(v)=\int_v^1\left[1-\frac{(1+kv)^2}{(1+ky)^2}\right]\frac{dy}{y},\quad v=1-t.
+\]
+Use $[y(1+ky)^2]^{-1}=1/y-k/(1+ky)-k/(1+ky)^2$. Evaluating between $v$ and 1 gives the $K_k(v)$ on page 4. At $v\downarrow0$, $(b^2-1)\log v\to0$. This proves the finite bound. Setting $d=0$ gives the homogeneous component. Setting the productivity level, worker primitives and arrival rates equal in both markets, including $d=0$, gives $G_1=G_2=G_0$ and $\sum\alpha_jG_j=G_0$. Removing dispersion while retaining two different sector levels leaves a mixture. Firm identities at equal productivities are interchangeable.
+\subh{A teaching example followed by the actual calculation}
+Suppose two invented teaching quantiles are 1.5 and 2.5 at ranks .25 and .75. The illustrative family $Q(s)=a+bs$ gives squared loss $(1.5-a-.25b)^2+(2.5-a-.75b)^2$. Zero residuals imply $.5b=1$, so $b=2$, $a=1$. The survey estimator instead has equilibrium basis functions, nine quantiles and fewer coefficients. Conditional on the tenure estimate, the observed $Q$ vector is fit to $R+HB_h+DB_d$, with all coefficients nonnegative. For the extended other-sector median $0.928899+0.663151(0.657503)+1.865766(0.218455)=1.77251$ versus $1.80000$ observed (million MNT). Full column ranks are 2, 3 and 3 in the three fits. Equal-weight loss is a transparent choice, with uncertainty estimated by clustered refits. The loss is in wage units squared. It is neither a wage regression on observed worker characteristics nor a likelihood for individual wages.
+\subh{Why duration alone needs assumptions}
+If a completed spell has density $f(l)$, survival $S(l)$ and mean $ET$, its chance of appearing in a stock sample is proportional to $l$. Conditional on length $l$, elapsed age is uniform from 0 to $l$ under stationary entry. Integrating gives $g(a)=\int_a^\infty [lf(l)/ET](1/l)dl=S(a)/ET$. Under constant risk $h$, this reduces to $h e^{-ha}$. A job interview measures elapsed time, its future exit is unobserved, and longer spells appear more often. The memoryless result is specific to exponential spells at a fixed wage. Interview-month coarsening, ties, the fixed-wage and stationarity assumptions matter. For example at rank .624537 in the extended fit, $h=.00965136(1+.542057)/(1+.542057\times.624537)=.011119$, giving $P(D=2)=(1-e^{-h})^2 e^{-h}/h=.010874$. Observed wages alone leave the latent productivity schedule flexible: differentiate $Q(s)=w(t(s))$ to get $p(t(s))=Q(s)+(1+ks)Q'(s)/(2k)$. A change in $k$ can be offset by changing the inferred productivities.
+\newpage
+\sect{E \quad Observed and predicted pay}
+\begin{center}\includegraphics[width=.85\linewidth]{../distribution_results/figures/04_three_distributions.pdf}\end{center}
+\capn{Every observed bar is the ratio of survey weights in the wage band to all weights of eligible Q4 employees. Each prediction is an equilibrium CDF difference over the identical interval. Open-ended pay above 5 million is retained. The display uses bands to show individual reports without density smoothing.}
+\subh{Held-out statistics}
+\begin{center}\small\renewcommand{\arraystretch}{1.07}\begin{tabular}{lrrr}\toprule
+Monthly amounts in millions of MNT & Observed Q4 & Original & Extended\\\midrule
+Mean &2.132&1.903&1.972\\ Standard deviation &.977&.660&.736\\
+P1 / P5 &.800 / 1.000&.585 / .732&.943 / 1.003\\
+P10 / P25 &1.100 / 1.500&.906 / 1.372&1.083 / 1.357\\
+Median / P75 &2.000 / 2.500&1.998 / 2.483&1.854 / 2.499\\
+P90 / P95 &3.000 / 4.000&2.724 / 2.797&3.033 / 3.277\\
+P99 &5.000&2.853&3.934\\
+P90/P10 &2.727&3.005&2.801\\P90/P50 &1.500&1.363&1.636\\P50/P10&1.818&2.204&1.712\\
+Gini &.23355&.19856&.21074\\
+Kolmogorov--Smirnov distance& --- &.19846&.11202\\
+Integrated Wasserstein distance (MNT)& --- &270,975&179,847\\
+Full quantile RMSE (MNT)& --- &593,577&391,494\\
+Integer P1--P99 quantile RMSE (MNT)& --- &451,704&271,350\\
+Band total variation (percentage points)& --- &25.38&15.30\\
+Largest / RMS band error (percentage points)& --- &10.95 / 6.03&7.33 / 3.69\\\bottomrule
+\end{tabular}\end{center}
+Two thousand and sixty-six eligible interviews underlie the observed statistics. A sector employee share is fixed from training. Of these Q4 workers 201, or 10.70\% after weighting, fall outside their own sector's fitted support. The model predicts no wages above 4.476 million. Observed pay reaches 9.5 million. The right-closed top display band contains about one percent of employees above 5 million; exactly 5 million belongs in the previous band.
+\newpage
+\sect{F \quad How to read the empirical distances}
+Let $b_i$ be normalized survey weights. The observed CDF is $\sum_i b_i1\{w_i\le x\}$, and $\widehat Q(s)=\inf\{x:\widehat G(x)\ge s\}$. In both structural models wages are continuous. For one band $(l,h]$ its probability is $G(h)-G(l)$. The Kolmogorov--Smirnov distance is the largest vertical discrepancy; for rounded data both sides of every jump must be checked. In one dimension $W_1=\int_0^1|Q_m-Q_o|ds$ is an average absolute horizontal separation in MNT; full quantile RMSE is $[\int_0^1(Q_m-Q_o)^2ds]^{1/2}$. Numerical results use analytic component schedules and an 8,193-node rank grid with additional tail nodes. The updated integration splits at every empirical jump and model interpolation knot. The earlier 8,192-midpoint scores differ by less than 50 MNT for the Q4 structural fits. For band errors $e_b=p_{mb}-p_{ob}$, total variation is $\tfrac12\sum|e_b|$, the maximum absolute error is $\max|e_b|$, and RMS error is $\sqrt{\sum e_b^2/B}$. Grouped scores depend on the location of reported wage round numbers. Using left-inclusive bands gives TV 25.53 and 13.53 percentage points. The model rankings persist. Gini is $1-2\int_0^1 L(v)dv$ where $L(v)=\int_0^v Q(s)ds/\mu$. Standard deviation integrates $(Q-\mu)^2$ over employees, and ratios compare different portions of the wage ladder. No probability values for classical iid KS tests are used.
+\subh{What changes across models and scenarios}
+Both models fit Q1--Q3 wage deciles; Q4 mean, quantiles, Gini and grouped probabilities are outcomes of a forecast. The earlier empirical distribution is a strong comparison when wages are stable and reported in round numbers. Its Q4 $W_1$ is 102,543 MNT. The two-parameter lognormal, fitted to the same nine pooled deciles, gives 149,229 MNT. Its KS (.1144) is slightly larger than the extended model's .1120. The 399-resample paired gain in $W_1$ over the original has a 95\% percentile interval of 49,249--139,324 MNT. The interval is conditional on the geographic resampling approximation. Hours, changing pay and market mobility limit a causal assignment to productivity.
+
+For the extension sensitivity, set $d_j\leftarrow c d_j$ at $c=0,.5,1,1.5$. Keep $p_{0j},r,\lambda_0,\lambda_1,\delta,z_j$ and employment shares fixed and resolve the reservation equation in each market. The sequence of means is 1.263, 1.617, 1.972, 2.327 million and P99 is 2.227, 3.081, 3.934, 4.787 million. The respective Ginis are .1360, .1794, .2107, .2336; $W_1$ is 870, 517, 180, 251 thousand MNT. Raising $d$ raises both the mean and spread of the assumed productivity distribution. Matching one Gini gives no guarantee of matching the distribution. The full panel of eight figures is provided separately in vector and raster formats.
+\subh{The unemployment comparison changes population}
+Among all Mongolian labour force participants, NSO reports 82.7 thousand unemployed and a labour force of 1,466.3 thousand in Q4 2025: $82.7/1466.3=5.64\%$, reported as 5.6\%. The corresponding denominator of the two closed, insured-employee model markets is unobserved. Under $z_j\ge0$ and $\lambda_0\ge\lambda_1$, the midpoint scenario for the original gives $(\lambda_0,z,u)=(.007639,.273755,.56748)$, and for the extension $(.014408,[.464449,.753937],.40114)$. These unemployment rates are model scenarios. Imposing the extension's contact rate on the original would require $z<0$. More broadly, fitting national unemployment with these survey rates would conflate populations. \source{https://mlsp.gov.mn/uploads/files/2026\%2002\%20sariin\%20tanilcuulga.pdf}{Ministry labour statistics quoting NSO, February 2026, p. 11.}
+
+\end{document}
